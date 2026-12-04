@@ -81,35 +81,51 @@ The app is engineered with modern Android and Flutter best practices—featuring
 
 ## 📱 Screenshots
 
-![Web_Photo_Editor](https://github.com/user-attachments/assets/1e1652f5-eeb9-492f-9934-b6d4efbf8c15)
+![Splash & Welcome Screens](assets/image/Splash%20%26%20Welcome%20Screens.png)
+### 🎨 Splash, Onboarding & Authentication Screens
+- **Branded Splash Screen**: Clean brand styling featuring app logo, "Created by Sam" attribution, animated loader, and native `flutter_native_splash` integration.
+- **Welcome Screen**: Dynamic Bitcoin graphic, "The Future" headline, email/password login form, "Forgot password?" reset link, and "Create portfolio" navigation.
+- **Registration Screen**: Full account creation form collecting user name, phone number, email, and password. Stores user profiles securely in Cloud Firestore and initializes a demo trading wallet with $10,000 virtual cash.
 
-### Splash & Welcome Screens
-- **Splash Screen**: Brand background with logo and native splash screen support via `flutter_native_splash`.
-- **Welcome & Auth Screens**: Dynamic Bitcoin branding, secure login, and registration with Firebase Authentication.
+---
 
-![Untitled Project(5)](https://github.com/user-attachments/assets/314ef9bd-f78c-433a-b9f5-9018d44f6d2f)
+![Home and Portfolio screen](assets/image/Home%20and%20Portfolio%20screen.png)
+### 📈 Home & Portfolio Dashboard
+- **Main Portfolio Tab**: Real-time total portfolio value ($USD), available cash balance, open positions summary with live unrealized P&L chips, and quick-action watchlist shortcuts.
+- **Top 10 Coins Tab**: Live market leaderboard displaying top cryptocurrency assets ranked by market cap with current prices, 24-hour percentage change indicators, and interactive 7-day sparkline charts.
+- **Experimental Tab**: Instant asset search bar supporting real-time CoinGecko coin directory search with debouncing and abortable network requests.
+- **Persistent Demo Banner**: Clear "DEMO MODE · Virtual money only, no real trades" indicator pinned above the Material 3 navigation bar.
 
-### Asset Trading & Detail Screen
-- Interactive candlestick & line price charts with timeframe switching (`1D` to `1Y`).
-- Technical Outlook card breakdown with indicator votes.
-- Instant Long/Short trade entry panel with collateral checking.
-- Coin-specific news feed.
+---
 
-### Home & Portfolio Dashboard
-- **Main Portfolio Tab**: Total portfolio value, cash balance, active positions, P&L chips, and watchlist shortcuts.
-- **Top 10 Coins Tab**: Ranked market overview with live prices, 24h change, and 7-day sparklines.
-- **Experimental Tab**: Instant market search bar with full CoinGecko coin directory search.
+![Coin Details Screen](assets/image/Coin%20Details%20Screen.png)
+### 📉 Cryptocurrency Detail & Interactive Charts
+- **Interactive Price Chart**: Powered by Syncfusion charts with candlestick & line chart toggles, trackball inspect tool, pinch-to-zoom, and multiple timeframe selection (`1D`, `7D`, `1M`, `3M`, `6M`, `1Y`).
+- **Live Market Statistics**: Displays current USD price, 24h high/low range, total trading volume, market cap rank, and 24h price change percentage.
+- **Watchlist Favorite Star**: One-tap toggle to add or remove coins from the user's Cloud Firestore watchlist.
 
-![device-shot.png](assets/image/device-shot.png)
+---
 
-### Profile & Settings Screen
-- Displays account details, custom avatar selection, profile editing form, and secure logout.
+![Asset Trading & Detail Screen](assets/image/Asset%20Trading%20%26%20Detail%20Screen.png)
+### ⚡ Order Execution & Technical Outlook
+- **Long (Buy) & Short (Sell) Trading Panel**: Seamless order placement form with amount inputs, cost calculation, and instant balance/collateral checks.
+- **Rule-Based Technical Outlook**: Displays automated technical indicator analysis (`SMA`, `EMA`, `RSI`, `MACD`, `Bollinger Bands`, `Stochastic %K`, `Momentum`) with a visual sentiment gauge (`Strong Bullish` to `Strong Bearish`).
+- **Coin-Specific News Feed**: Integrated news feed displaying asset-related headlines with 10-minute caching.
 
-### News & Market Notifications
-- **News Screen**: Aggregated crypto news with headlines, images, source info, and external browser link launcher.
-- **Notification Screen**: Highlights portfolio assets experiencing >5% 24h price volatility.
+---
 
-![Untitled Project(7)](https://github.com/user-attachments/assets/4a805dc7-aade-44a0-9156-e344bab62f19)
+![Profile & AI Screen](assets/image/Profile%20%26%20AI%20Screen.png)
+### 🤖 Profile Management & AI Trading Assistant
+- **AI Trading Assistant**: Powered by Gemini (`firebase_ai`) with real-time tool calling (`getCoinPrice`, `getPortfolio`), multi-turn streaming conversation, rich Markdown formatting (`flutter_markdown_plus`), and prompt suggestions.
+- **Persistent Chat History**: Saved automatically to Cloud Firestore (`assistantMessages`) with history clearing options and daily quota tracking.
+- **User Profile Management**: Account details view, profile name and phone editing, custom avatar photo selection from device gallery via `image_picker`, and secure logout.
+
+---
+
+![News & Market Notifications](assets/image/News%20%26%20Market%20Notifications.png)
+### 📰 Financial News & Volatility Notifications
+- **Latest News Screen**: Real-time aggregated cryptocurrency news feed powered by NewsData.io with article thumbnails, headlines, source information, and in-app browser launching via `url_launcher`.
+- **Recent Trade Changes & Volatility Alerts**: Automated notification system identifying active portfolio assets experiencing significant 24h price swings (>5%).
 
 ---
 
