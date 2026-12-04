@@ -155,6 +155,30 @@ void main() {
   });
 
   group('MarketRepository getOhlc Tests', () {
+    test('90-day cache lasts two minutes while 1-day cache expires', () async {
+      var calls = 0;
+      var now = DateTime(2026, 1, 1);
+      final mockClient = MockClient((request) async {
+        calls++;
+        return http.Response('[[1700000000000,1.0,2.0,0.5,1.5]]', 200);
+      });
+
+      final repo = MarketRepository(
+        client: mockClient,
+        now: () => now,
+      );
+
+      await repo.getOhlc('bitcoin', 90);
+      now = now.add(const Duration(minutes: 2));
+      await repo.getOhlc('bitcoin', 90);
+      expect(calls, equals(1));
+
+      await repo.getOhlc('bitcoin', 1);
+      now = now.add(const Duration(minutes: 2));
+      await repo.getOhlc('bitcoin', 1);
+      expect(calls, equals(3));
+    });
+
     test('valid OHLC JSON [[1700000000000,1.0,2.0,0.5,1.5]] -> getOhlc returns 1 item', () async {
       var calls = 0;
       final mockClient = MockClient((request) async {

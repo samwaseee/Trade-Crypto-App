@@ -336,6 +336,7 @@ class _AssetDetailScreenState extends State<AssetDetailScreen> {
                       zoom: _zoomPanBehavior,
                       tc: tc,
                       theme: theme,
+                      onRetry: _loadChart,
                       onTimeSelected: (i) {
                         setState(() => _selectedTimeIndex = i);
                         _loadChart();
@@ -671,6 +672,7 @@ class _ChartCard extends StatelessWidget {
   final ZoomPanBehavior zoom;
   final TradingColors tc;
   final ThemeData theme;
+  final VoidCallback onRetry;
   final ValueChanged<int> onTimeSelected;
 
   const _ChartCard({
@@ -686,6 +688,7 @@ class _ChartCard extends StatelessWidget {
     required this.zoom,
     required this.tc,
     required this.theme,
+    required this.onRetry,
     required this.onTimeSelected,
   });
 
@@ -751,12 +754,30 @@ class _ChartCard extends StatelessWidget {
 
   Widget _buildChart() {
     if (loading) return const Center(child: CircularProgressIndicator());
+    if (errorMessage != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(errorMessage!, textAlign: TextAlign.center),
+              const SizedBox(height: 8),
+              ElevatedButton(
+                onPressed: onRetry,
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     if (chartData == null || chartData!.isEmpty) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Text(
-            errorMessage ?? 'Chart unavailable — API rate limit reached.\nTry again in a few seconds.',
+            'Chart unavailable — API rate limit reached.\nTry again in a few seconds.',
             textAlign: TextAlign.center,
           ),
         ),

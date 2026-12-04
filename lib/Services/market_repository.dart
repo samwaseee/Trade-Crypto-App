@@ -41,7 +41,10 @@ class Unexpected extends MarketException {
 
 class MarketRepository {
   final http.Client _client;
-  MarketRepository({http.Client? client}) : _client = client ?? http.Client();
+  final DateTime Function() _now;
+  MarketRepository({http.Client? client, DateTime Function()? now})
+      : _client = client ?? http.Client(),
+        _now = now ?? DateTime.now;
 
   static final MarketRepository instance = MarketRepository();
 
@@ -343,7 +346,8 @@ class MarketRepository {
     final key = '$coinId|$days';
 
     final cached = _ohlcCache[key];
-    if (cached != null && DateTime.now().difference(cached.at).inSeconds < 60) {
+    if (cached != null && _now().difference(cached.at) < _ohlcCacheTtl(days)) {
+      _logOhlc(coinId, days, 'cache hit');
       return Future.value(cached.data);
     }
 
@@ -358,21 +362,37 @@ class MarketRepository {
     });
   }
 
+  void _logOhlc(String coinId, int days, String outcome) {
+    if (kDebugMode) {
+      debugPrint('OHLC $coinId|$days: $outcome');
+    }
+  }
+
+  Duration _ohlcCacheTtl(int days) {
+    if (days <= 1) return const Duration(seconds: 60);
+    if (days >= 7 && days <= 30) return const Duration(minutes: 5);
+    if (days >= 90) return const Duration(minutes: 10);
+    return const Duration(seconds: 60);
+  }
+
   Future<List<ChartModel>> _fetchOhlc(String key, String coinId, int days) async {
     final url =
         'https://api.coingecko.com/api/v3/coins/${Uri.encodeComponent(coinId)}/ohlc?vs_currency=usd&days=$days';
+    int? statusCode;
 
     try {
       final response = await _client.get(Uri.parse(url), headers: {
         "Content-Type": "application/json",
         "Accept": "application/json",
       }).timeout(const Duration(seconds: 15));
+      statusCode = response.statusCode;
 
       if (response.statusCode == 200) {
         try {
           final raw = json.decode(response.body) as List;
           final data = raw.map((e) => ChartModel.fromJson(e as List)).toList();
-          _ohlcCache[key] = (at: DateTime.now(), data: data);
+          _ohlcCache[key] = (at: _now(), data: data);
+          _logOhlc(coinId, days, 'network 200 (${data.length} candles)');
           return data;
         } catch (_) {
           throw BadData();
@@ -391,14 +411,17 @@ class MarketRepository {
       } else if (e is IOException || e is http.ClientException || e is TimeoutException) {
         ex = Offline();
       } else {
-        debugPrint('_fetchOhlc error: $e');
+        if (kDebugMode) debugPrint('_fetchOhlc error: $e');
         ex = Unexpected();
       }
 
       final stale = _ohlcCache[key];
+      final responseStatus = statusCode == null ? 'HTTP no response' : 'HTTP $statusCode';
       if (stale != null) {
+        _logOhlc(coinId, days, '$responseStatus, served stale cache');
         return stale.data;
       }
+      _logOhlc(coinId, days, '$responseStatus, no cache -> error');
       throw ex;
     }
   }

@@ -1,180 +1,274 @@
-# Trade Crypto App
+# 🚀 Trade Crypto App
 
-Trade Crypto is a user-friendly mobile application that allows users to trade cryptocurrencies, manage their portfolios, and stay updated with the latest market trends. This app is designed to provide a seamless trading experience with an intuitive interface and robust features.
+[![Flutter](https://img.shields.io/badge/Flutter-3.5+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Firebase](https://img.shields.io/badge/Firebase-AI%20%7C%20Auth%20%7C%20Firestore-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## Features
+**Trade Crypto** is a feature-rich, modern mobile application built with Flutter that allows users to paper-trade cryptocurrencies with virtual funds, manage portfolios, perform advanced technical analysis, converse with an AI trading assistant, track live market trends, and stay informed with financial news.
 
-- **User-Friendly Interface**: Easy navigation and intuitive design.
-- **Secure Authentication**: Uses Firebase Authentication for secure login and registration.
-- **Portfolio Management**: View and manage your cryptocurrency portfolio.
-- **Market Trends**: Stay updated with the latest market trends and recommendations.
-- **Profile Management**: View and edit your profile information, with confirmation messages upon successful updates.
-- **Notifications**: Receive timely updates about significant market changes.
-- **News Updates**: Stay informed with the latest financial news and market updates.
-- **Individual Coin Trading**: Detailed trading information and options for each cryptocurrency.
-- **Real-Time Trade Alerts**: Immediate notifications about buying or selling actions.
-- **Transaction History**: Manage trades with real-time profit/loss calculations.
-- **Recommendations**: Curated list of trending cryptocurrencies with actionable insights.
-
-## Screenshots
-![Web_Photo_Editor](https://github.com/user-attachments/assets/1e1652f5-eeb9-492f-9934-b6d4efbf8c15)
-
-### Splash Screen
--  A bright yellow background with the app "Trade Crypto" and the creator's name at the bottom.
-
-### Welcome Screen
--  Includes a dynamic Bitcoin icon, title "The Future," description, input fields for email and password, and buttons for logging in or creating a new portfolio.
-
-### Register Screen
--  Allows users to create a new portfolio with input fields for name, phone number, email, and password. Information is stored securely using Firebase Authentication and Firestore.
-
-![Untitled Project(5)](https://github.com/user-attachments/assets/314ef9bd-f78c-433a-b9f5-9018d44f6d2f)
-
-### Individual Coin Trade Screen
-- Provides detailed information about a specific cryptocurrency, including current price, percentage change, market metrics, a candlestick chart, news integration, and easy trading options.
-
-### Home Screen  
-- **Description**: Provides a comprehensive overview of the user's cryptocurrency portfolio.
-- **Header**: Contains tabs for "Main portfolio," "Top 10 coins," and "Experimental," with the total portfolio value prominently displayed.
-- **Assets Section**: Displays a list of the user's cryptocurrency assets, including name, quantity, current action (Buy/Sell), current value, and percentage change.
-- **Recommendation Section**: Lists suggested cryptocurrencies for buying based on market trends.
-- **Navigation Bar**: Icons for Home, Search, Notifications, and Profile at the
-
-![Untitled Project(6)](https://github.com/user-attachments/assets/ec1cb02b-6882-48a4-bbb7-70ebd7e4d448)
-
-### Profile Screen
--  Displays user profile information with fields for email, name, and phone number. Users can edit their information or log out securely.
-
-### News Screen
--  Provides the latest market updates and financial news with images, headlines, brief descriptions, and a prompt to read more.
-   
-### Notification Screen
--  Displays recent trade changes with icons, market information, and a bottom navigation bar for easy access to other features.
-
-  ![Untitled Project(7)](https://github.com/user-attachments/assets/4a805dc7-aade-44a0-9156-e344bab62f19)
-
-
-### Login Success Message
--  A success message informing users of a successful login. Includes a portfolio balance, assets section, and recommendations.
-
-### Profile Editing Confirmation
--  Confirms that the profile has been updated successfully with the message "Profile updated successfully!" displayed at the bottom of the screen.
-
-### Trade Alert Screen
-- Provides real-time notifications about buying or selling actions with detailed price information, market metrics, a candlestick chart, and news integration.
-
-### Transaction History
-- **Description**: Displays the user's transaction history sorted by the latest date, with detailed profit and coin data.
-- **User Interaction**:
-    - Tap on a transaction to view more details or close a trade.
-    - Confirm trade closures via a modal dialog with profit calculations.
-
-### Recommendations
-- **Description**: Lists top cryptocurrency recommendations for buying based on market trends.
-- **Features**:
-    - Horizontal scrollable view of coins with real-time price updates.
-    - Integrated market API for accurate recommendations.
-    - Displays a loading state during data fetch.
-
-## Dependencies
-
-Your project relies on the following dependencies:
-
-```yaml
-dependencies:
-  cupertino_icons: ^1.0.8
-  http: ^0.13.3
-  chart_sparkline: ^1.0.12
-  syncfusion_flutter_charts: ^20.4.48
-  firebase_core: ^3.8.0
-  firebase_auth: ^5.3.3
-  cloud_firestore: ^5.5.0
-  url_launcher: ^6.0.13
-  intl: ^0.17.0
-```
-
-### Package Descriptions
-
-1. **`cupertino_icons`**: Adds the Cupertino Icons font to your application, enabling iOS style icons.
-2. **`http`**: A package for making HTTP requests to fetch or send data to a server.
-3. **`chart_sparkline`**: Provides sparklines (small inline charts) for visual data representation.
-4. **`syncfusion_flutter_charts`**: A library offering a variety of charts for complex data visualizations.
-5. **`firebase_core`**: Initializes and uses Firebase services in your Flutter app.
-6. **`firebase_auth`**: Enables Firebase authentication for user sign-in and management.
-7. **`cloud_firestore`**: Integrates Cloud Firestore for real-time database functionalities.
-8. **`url_launcher`**: A package to launch URLs in the mobile platform's browser or other applications.
-9. **`intl`**: Supports internationalization and localization, including date, number, and currency formatting.
-
-## Getting Started
-
-Here’s an example of how to initialize Firebase and run the app:
-
-```dart
-import 'package:firebase_core/firebase_core.dart';
-import 'package:my_crypto/View/splash_screen.dart';
-import 'package:flutter/material.dart';
-
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: SplashScreen(),
-    );
-  }
-}
-```
-
-## Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/samwaseee/Trade-Crypto-App.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd trade-crypto-app
-   ```
-3. Install dependencies:
-   ```bash
-   flutter pub get
-   ```
-4. Add Google Services configuration:
-   - Download the `google-services.json` file from your Firebase project.
-   - Place it in the `android/app` directory of your Flutter project.
-
-5. Configure the NewsData API key and run the app:
-   - Copy `env.example.json` to `env.json` and add your NewsData API key to `NEWS_API_KEY`.
-   - `APP_CHECK_DEBUG_TOKEN` is optional and used only in debug builds.
-   - Set it to a UUID registered with `npx firebase appcheck:debugtokens:create <uuid> --project <project> --app <app-id>`.
-   - Run with `flutter run --dart-define-from-file=env.json`; the same argument can be set in Android Studio Run Configurations.
-   - Build with `flutter build apk --dart-define-from-file=env.json`.
-   - Never commit env.json.
-   - Never commit the real debug token.
-
-## Technologies Used
-
-- **Flutter**: For building the cross-platform mobile application.
-- **Firebase Authentication**: For secure user authentication.
-- **Firestore Database**: For storing user information and data.
-
-## Contributing
-
-Contributions are welcome! Please read the [contributing guidelines](CONTRIBUTING.md) for more information.
-
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+The app is engineered with modern Android and Flutter best practices—featuring a declarative Material 3 design system, rule-based technical analysis indicators, AI tool-calling via Gemini (Firebase AI Logic), real-time Cloud Firestore synchronization, and robust API rate-limit resilience.
 
 ---
 
-Thank you for using Trade Crypto! If you have any questions or need further assistance, feel free to contact us.
+## 🛡️ Demo Mode Disclaimer
 
+> [!IMPORTANT]
+> **Trade Crypto is a DEMO application.** All balances, cash, trades, and profits/losses use **virtual funds only**. No real money transactions, brokerage connections, or actual asset execution occur. The technical indicators and AI responses are for educational and simulation purposes and do not constitute financial advice.
+
+---
+
+## ✨ Key Features
+
+### 🤖 Gemini AI Trading Assistant
+- **Context-Aware AI Chat**: Integrated with **Firebase AI Logic** (`firebase_ai`) using `gemini-3.8-flash` (with automatic fallback to `gemini-3.5-flash-lite`).
+- **Function / Tool Calling**: The assistant can invoke read-only tools:
+  - `getCoinPrice(coinId)`: Fetches live USD quotes for any asset.
+  - `getPortfolio()`: Inspects the signed-in user's demo cash balance and open positions.
+- **Rich Markdown Formatting**: Supports formatted text, code blocks, lists, and tables via `flutter_markdown_plus`.
+- **Persistent Chat History**: Saved automatically to Cloud Firestore under `users/{uid}/assistantMessages` with one-tap history clearing.
+- **Usage & Quota Limits**: Intelligent rate-limiting (max 10 messages/minute, 100 messages/day limit tracked in Firestore).
+
+### 📊 Technical Outlook & Indicator Engine
+- **Rule-Based Sentiment Analysis**: Evaluates live OHLC candle data to classify market trends into `Strong Bullish`, `Bullish`, `Mixed`, `Bearish`, `Strong Bearish`, or `Insufficient Data`.
+- **7 Technical Indicators**:
+  1. **SMA (10/30)** – Simple Moving Average Crossover
+  2. **EMA (20)** – Exponential Moving Average vs. Close
+  3. **RSI (14)** – Relative Strength Index (Overbought >70, Oversold <30)
+  4. **MACD (12, 26, 9)** – Moving Average Convergence Divergence Line, Signal, and Histogram
+  5. **Bollinger Bands (20, 2)** – Volatility Envelope Bands
+  6. **Stochastic %K (14)** – Momentum Oscillator
+  7. **Momentum / ROC (10)** – Rate of Change Percentage
+- **Interactive Candlestick & Line Charts**: Powered by `syncfusion_flutter_charts` with trackball inspect, pinch-to-zoom, and multiple timeframes (`1D`, `7D`, `1M`, `3M`, `6M`, `1Y`).
+
+### 💼 Portfolio Management & Paper Trading
+- **Long & Short Positions**: Support for both **Buy (Long)** and **Sell (Short)** orders.
+- **Real-Time P&L Calculations**: Continuous unrealized profit/loss calculation based on streaming market prices.
+- **Short Liquidation Guard**: Automatic liquidation checking to prevent negative collateral balances.
+- **Firestore Wallet Sync**: Instant cash balance updates and transaction tracking via Cloud Firestore transactions.
+
+### 📜 Trade History & Performance Analytics
+- **Closed Trades Log**: Full audit trail of closed trades stored in `users/{uid}/closedTrades`.
+- **Performance Summary**: Displays **Total Realized P&L**, **Win Rate %**, and **Total Closed Trade Count**.
+- **Detailed Trade Cards**: Tracks entry/exit price, cost basis, realized profit, open/close timestamps, duration held, and close reason (manual or liquidated).
+
+### ⚡ Market Data Engine
+- **CoinGecko Integration**: Comprehensive market stats including 24h price change, high/low range, total volume, market cap rank, and 7-day sparklines.
+- **Resilient Cache & Throttle**: 60-second market cache, 10-second minimum request interval, in-flight request deduplication, and exponential backoff retry logic.
+- **Live Search**: Instant debounced search for cryptocurrency assets with cancelable network requests.
+- **Stale-Cache Fallback**: Displays cached prices during transient network interruptions or rate limits (HTTP 429).
+
+### ⭐ Cloud Watchlist / Favorites
+- **Real-Time Sync**: Add or remove favorite coins with a single tap, synced instantly across devices via Cloud Firestore.
+
+### 📰 Financial News & 24h Price Change Alerts
+- **News Feed**: Real-time crypto news fetched via NewsData.io API with 10-minute client caching.
+- **In-App & External Reading**: Tap news cards to read full articles in the device browser via `url_launcher`.
+- **Volatility Notifications**: Automated alerts triggering when portfolio assets experience >5% price swings within 24 hours.
+
+### 👤 Profile & Local Photo Storage
+- **User Profile Management**: Edit profile name and phone number with instant cloud updates.
+- **Custom Profile Avatar**: Pick profile images from gallery using `image_picker` stored securely on the local device filesystem via `path_provider`.
+
+### 🎨 Material 3 Theme System
+- **Adaptive Light & Dark Modes**: Fully customized Material 3 theme adhering to system settings.
+- **WCAG AA Compliant Trading Colors**: Custom `TradingColors` theme extension ensuring high-contrast green (`#43A047`/`#81C784`) for gains and red (`#E53935`/`#EF9A9A`) for losses.
+- **Skeleton Loaders & State Handling**: Smooth skeleton shimmer animations, empty states, and user-friendly error retry screens.
+
+### 🔐 App Security & Attestation
+- **Firebase App Check Integration**: Enforces App Check using `AndroidPlayIntegrityProvider` / `AppleAppAttest` in production and `AndroidDebugProvider` / `AppleDebugProvider` in debug mode.
+
+---
+
+## 📱 Screenshots
+
+![Web_Photo_Editor](https://github.com/user-attachments/assets/1e1652f5-eeb9-492f-9934-b6d4efbf8c15)
+
+### Splash & Welcome Screens
+- **Splash Screen**: Brand background with logo and native splash screen support via `flutter_native_splash`.
+- **Welcome & Auth Screens**: Dynamic Bitcoin branding, secure login, and registration with Firebase Authentication.
+
+![Untitled Project(5)](https://github.com/user-attachments/assets/314ef9bd-f78c-433a-b9f5-9018d44f6d2f)
+
+### Asset Trading & Detail Screen
+- Interactive candlestick & line price charts with timeframe switching (`1D` to `1Y`).
+- Technical Outlook card breakdown with indicator votes.
+- Instant Long/Short trade entry panel with collateral checking.
+- Coin-specific news feed.
+
+### Home & Portfolio Dashboard
+- **Main Portfolio Tab**: Total portfolio value, cash balance, active positions, P&L chips, and watchlist shortcuts.
+- **Top 10 Coins Tab**: Ranked market overview with live prices, 24h change, and 7-day sparklines.
+- **Experimental Tab**: Instant market search bar with full CoinGecko coin directory search.
+
+![device-shot.png](assets/image/device-shot.png)
+
+### Profile & Settings Screen
+- Displays account details, custom avatar selection, profile editing form, and secure logout.
+
+### News & Market Notifications
+- **News Screen**: Aggregated crypto news with headlines, images, source info, and external browser link launcher.
+- **Notification Screen**: Highlights portfolio assets experiencing >5% 24h price volatility.
+
+![Untitled Project(7)](https://github.com/user-attachments/assets/4a805dc7-aade-44a0-9156-e344bab62f19)
+
+---
+
+## 🏗️ Architecture & Project Structure
+
+The project follows a clean, modular architecture separating UI Views, Data Models, Business Logic Services, Technical Utilities, and Theme Extensions:
+
+```
+lib/
+├── Model/                       # Data models & JSON serialization
+│   ├── article.dart             # News article model
+│   ├── chartModel.dart          # OHLC chart candle data model
+│   ├── coinModel.dart           # CoinGecko market coin model & sparklines
+│   ├── coin_search_result.dart  # Search query result model
+│   └── watchlist_coin.dart      # Watchlist item model
+├── Services/                    # Data sources & API repositories
+│   ├── assistant_service.dart   # Gemini AI model integration & tool calling
+│   ├── assistant_history_repository.dart # Firestore chat history persistence
+│   ├── market_repository.dart   # CoinGecko API client, caching & rate limiting
+│   ├── news_service.dart        # NewsData.io client & cache
+│   ├── portfolio_repository.dart# Firestore wallet, transaction & closed trade streams
+│   ├── trade_service.dart       # Trade execution, P&L computation & closing logic
+│   └── watchlist_repository.dart# Firestore watchlist CRUD & streaming
+├── View/                        # User interface screens & widgets
+│   ├── Components/              # Reusable UI widgets
+│   │   ├── coin_search_list.dart# Search results list widget
+│   │   ├── coin_tile.dart       # Market coin list item tile
+│   │   ├── item.dart & item2.dart# Portfolio asset & recommendation cards
+│   │   ├── outlook_card.dart    # Technical indicator gauge & chart card
+│   │   └── state_widgets.dart   # Skeleton loaders, empty & error states
+│   ├── app_route_observer.dart  # Route navigation observer
+│   ├── asset_detail_screen.dart # Position details, chart & live P&L view
+│   ├── assistant_screen.dart    # AI Assistant conversation view
+│   ├── home.dart                # Main dashboard tab controller & portfolio view
+│   ├── navBar.dart              # Main bottom navigation bar & demo mode strip
+│   ├── news_screen.dart         # Market news feed screen
+│   ├── notification_screen.dart# Volatility alert notification screen
+│   ├── profile_screen.dart      # Profile details & avatar editor
+│   ├── register_screen.dart     # Account registration view
+│   ├── selectCoin.dart          # Coin detail, interactive chart & trade screen
+│   ├── splash_screen.dart       # App splash screen
+│   ├── trade_history_screen.dart# Closed trade history & P&L metrics screen
+│   └── welcome_screen.dart      # Login & welcome view
+├── theme/                       # Styling & design system
+│   └── app_theme.dart           # Material 3 theme, TradingColors & light/dark palettes
+└── utils/                       # Calculation helpers & technical analysis algorithms
+    ├── format.dart              # Currency, percentage & quantity formatters
+    ├── indicators.dart          # SMA, EMA, RSI, MACD, Bollinger & Stochastic algorithms
+    ├── pnl.dart                 # Long/Short P&L, rounding & liquidation logic
+    ├── trade_history.dart       # Closed trade analytics & win rate aggregators
+    └── trend_signal.dart        # Indicator voting & market sentiment classifier
+```
+
+---
+
+## 🛠️ Tech Stack & Dependencies
+
+| Category | Package | Version | Usage |
+| :--- | :--- | :--- | :--- |
+| **Framework** | `flutter` | `^3.5.4` | Core cross-platform mobile framework |
+| **Backend & Auth** | `firebase_core` | `^5.2.0` | Firebase app initialization |
+| | `firebase_auth` | `^7.1.0` | Authentication & session management |
+| | `cloud_firestore` | `^7.2.0` | Real-time database for trades, wallet & history |
+| | `firebase_app_check` | `any` | App attestation security provider |
+| **Generative AI** | `firebase_ai` | `^5.1.0` | Gemini Developer API with tool calling & streaming |
+| **UI Components** | `material_ui` | `^1.11.1` | Modern Material design components |
+| | `syncfusion_flutter_charts` | `^35.2.12` | High-performance OHLC candlestick & trend charts |
+| | `chart_sparkline` | `^1.0.12` | Inline 7-day mini trend sparklines |
+| | `flutter_markdown_plus` | `^1.0.12` | Rich Markdown rendering in AI assistant chat |
+| | `cupertino_icons` | `^2.0.0` | iOS-style Cupertino icon font |
+| **Utilities** | `http` | `^1.6.0` | Network API requests |
+| | `url_launcher` | `^6.0.13` | External web browser launcher |
+| | `intl` | `^0.20.3` | Date, currency, and number formatting |
+| | `image_picker` | `^1.2.4` | Device gallery avatar image selection |
+| | `path_provider` | `^2.1.6` | Filesystem access for profile picture caching |
+| **Dev / Testing** | `flutter_test` | SDK | Unit & widget testing framework |
+| | `fake_cloud_firestore` | `^4.5.0` | In-memory Firestore mock for automated testing |
+| | `flutter_lints` | `^6.0.0` | Recommended code linting rules |
+| | `flutter_native_splash` | `^2.4.8` | Native splash screen generation |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (`>= 3.5.4`)
+- [Android Studio](https://developer.android.com/studio) or VS Code with Flutter extension
+- Android Device/Emulator or iOS Simulator
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/samwaseee/Trade-Crypto-App.git
+cd Trade-Crypto-App
+```
+
+### 2. Install Dependencies
+```bash
+flutter pub get
+```
+
+### 3. Firebase Configuration
+1. Create a Firebase project at the [Firebase Console](https://console.firebase.google.com).
+2. Register your Android app (`com.example.my_crypto` or your custom package ID) and iOS app.
+3. Download `google-services.json` and place it under `android/app/`.
+4. Download `GoogleService-Info.plist` and place it under `ios/Runner/`.
+5. Enable **Email/Password** in Firebase Authentication.
+6. Create a Cloud Firestore database.
+
+### 4. Environment File Setup (`env.json`)
+Copy `env.example.json` (or create `env.json` in the root directory) and add your API keys:
+
+```json
+{
+  "NEWS_API_KEY": "YOUR_NEWSDATA_IO_API_KEY",
+  "APP_CHECK_DEBUG_TOKEN": "YOUR_OPTIONAL_FIREBASE_APP_CHECK_DEBUG_UUID"
+}
+```
+
+> [!CAUTION]
+> Never commit `env.json` or real debug tokens to version control. `env.json` is included in `.gitignore`.
+
+### 5. Run the Application
+Run the app using `--dart-define-from-file=env.json`:
+
+```bash
+flutter run --dart-define-from-file=env.json
+```
+
+To build a release APK:
+```bash
+flutter build apk --dart-define-from-file=env.json
+```
+
+---
+
+## 🧪 Testing
+
+The codebase includes an extensive suite of automated unit, service, indicator, and widget tests:
+
+```bash
+# Run all unit and widget tests
+flutter test
+```
+
+### Key Test Coverage Areas:
+- **Technical Analysis Algorithms**: Unit tests for SMA, EMA, RSI, MACD, Bollinger Bands, Stochastic %K, and trend sentiment classification.
+- **P&L & Liquidation Logic**: Validates Long/Short P&L math, cost basis calculations, and liquidation triggers.
+- **Market Repository**: Tests API parsing, 60s caching, 10s throttling, rate limiting, and OHLC data retrieval.
+- **AI Assistant Services**: Tests Gemini tool calling (`getCoinPrice`, `getPortfolio`), context formatting, rate limiters, and Firestore history persistence.
+- **UI Widgets**: Tests for search results, coin tiles, technical outlook cards, trade history views, and assistant chat UI.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+<p center="align">
+  Made with ❤️ using Flutter & Firebase.
+</p>

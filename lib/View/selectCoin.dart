@@ -905,9 +905,13 @@ class _ChartSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = theme.colorScheme;
-    final chartData = (chart != null && chart!.isNotEmpty)
-        ? chart!
-        : sparklineFallback;
+    final chartData = error
+        ? const <ChartModel>[]
+        : chart != null && chart!.isNotEmpty
+            ? chart!
+            : timeIdx == 1
+                ? sparklineFallback
+                : const <ChartModel>[];
 
     final isPositive = chartData.length >= 2
         ? (chartData.last.close ?? 0) >= (chartData.first.open ?? 0)
