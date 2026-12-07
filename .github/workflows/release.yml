@@ -34,7 +34,7 @@ jobs:
           if [ -n "${{ secrets.ENV_JSON }}" ]; then
             echo "${{ secrets.ENV_JSON }}" > env.json
           else
-            echo '{"NEWS_API_KEY":"","APP_CHECK_DEBUG_TOKEN":""}' > env.json
+            echo '{"NEWS_API_KEY":"${{ secrets.NEWS_API_KEY }}","APP_CHECK_DEBUG_TOKEN":"${{ secrets.APP_CHECK_DEBUG_TOKEN }}"}' > env.json
           fi
 
       - name: 🔐 Create google-services.json
